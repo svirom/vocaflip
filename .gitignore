@@ -1,0 +1,21 @@
+# Laravel
+backend/.env
+backend/vendor/
+backend/storage/logs/*.log
+backend/storage/app/public/
+backend/bootstrap/cache/
+backend/.phpunit.result.cache
+
+# Next.js
+frontend/.env.local
+frontend/.env
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db

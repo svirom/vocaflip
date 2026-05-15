@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocaflip — UI Sketches</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-mid: #9FE1CB;
+    --green-dark: #085041;
+    --purple-light: #EEEDFE;
+    --purple-mid: #7F77DD;
+    --purple-dark: #3C3489;
+    --amber-light: #FAEEDA;
+    --amber-mid: #EF9F27;
+    --amber-dark: #633806;
+    --coral-light: #FAECE7;
+    --coral-mid: #D85A30;
+    --blue-light: #E6F1FB;
+    --blue-mid: #378ADD;
+    --blue-dark: #0C447C;
+    --red-light: #FCEBEB;
+    --red-mid: #E24B4A;
+    --red-dark: #A32D2D;
+    --bg: #f8f8f6;
+    --bg2: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.06);
+    --text: #1a1a18;
+    --text2: #6b6b67;
+    --text3: #a0a09b;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px 24px;
+    min-height: 100vh;
+  }
+
+  h1 { font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+  .subtitle { font-size: 14px; color: var(--text2); margin-bottom: 40px; }
+
+  .section { margin-bottom: 56px; }
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .screens-grid-2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .screens-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .screen-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .screen-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .phone {
+    background: #e8e8e4;
+    border-radius: 20px;
+    padding: 10px;
+  }
+
+  .app {
+    background: var(--bg2);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 0.5px solid var(--border);
+    font-size: 12px;
+  }
+
+  /* Nav */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 0.5px solid var(--border2);
+  }
+  .nav-logo { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .nav-back { font-size: 11px; color: var(--text3); }
+  .nav-action { font-size: 11px; font-weight: 600; color: var(--green); }
+  .nav-count { font-size: 11px; color: var(--text3); }
+
+  /* Content */
+  .content { padding: 12px; }
+  .page-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .page-sub { font-size: 11px; color: var(--text3); margin-bottom: 12px; }
+
+  /* Stats */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+  .stat { background: var(--bg); border-radius: 8px; padding: 8px; text-align: center; }
+  .stat-n { font-size: 18px; font-weight: 600; }
+  .stat-l { font-size: 9px; color: var(--text3); margin-top: 1px; }
+
+  /* Section */
+  .sec-title {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  /* Deck card */
+  .deck-card { padding: 8px 0; border-bottom: 0.5px solid var(--border2); }
+  .deck-card:last-child { border-bottom: none; }
+  .deck-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .deck-emoji { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .deck-name { font-size: 12px; font-weight: 600; }
+  .deck-meta { font-size: 10px; color: var(--text3); margin-top: 1px; }
+  .deck-bottom { display: flex; align-items: center; gap: 8px; }
+  .bar-wrap { flex: 1; }
+  .bar { width: 100%; height: 4px; background: var(--border2); border-radius: 2px; }
+  .bar-fill { height: 100%; border-radius: 2px; }
+  .bar-pct { font-size: 10px; color: var(--text3); margin-top: 2px; }
+  .study-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    font-size: 10px;
+    color: var(--text2);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .add-btn {
+    width: 100%;
+    padding: 8px;
+    background: var(--bg);
+    border: 0.5px dashed var(--border);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--text3);
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* Bottom nav */
+  .bottom-nav { display: flex; border-top: 0.5px solid var(--border2); }
+  .bnav-item { flex: 1; padding: 8px 4px; text-align: center; font-size: 9px; color: var(--text3); }
+  .bnav-item.active { color: var(--green); }
+  .bnav-dot { width: 16px; height: 3px; border-radius: 2px; background: var(--green); margin: 0 auto 3px; }
+  .bnav-icon { width: 16px; height: 16px; border-radius: 4px; background: var(--border2); margin: 0 auto 3px; }
+
+  /* Flashcard */
+  .flip-area { padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .progress-bar { width: 100%; height: 3px; background: var(--border2); border-radius: 2px; }
+  .progress-fill { height: 100%; border-radius: 2px; background: var(--green); }
+  .tag-row { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tag { font-size: 9px; padding: 2px 8px; border-radius: 20px; border: 0.5px solid var(--border); color: var(--text2); }
+  .tag.active { background: var(--green-light); color: var(--green-dark); border-color: var(--green-mid); }
+  .flashcard {
+    width: 100%;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-word { font-size: 24px; font-weight: 600; }
+  .card-pron { font-size: 11px; color: var(--text3); }
+  .card-divider { width: 40px; height: 1px; background: var(--border2); margin: 6px 0; }
+  .card-example { font-size: 11px; color: var(--text2); font-style: italic; }
+  .card-hint { font-size: 10px; color: var(--text3); margin-top: 6px; padding: 3px 10px; background: var(--bg); border-radius: 20px; }
+  .card-back { font-size: 16px; font-weight: 500; }
+
+  .sm2-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+  .sm2-btn { padding: 8px 4px; border-radius: 8px; font-size: 10px; font-weight: 600; text-align: center; }
+  .sm2-sub { font-size: 9px; opacity: 0.7; font-weight: 400; }
+  .btn-hard { background: var(--red-light); color: var(--red-dark); }
+  .btn-ok   { background: var(--amber-light); color: var(--amber-dark); }
+  .btn-easy { background: var(--green-light); color: var(--green-dark); }
+
+  /* Check input */
+  .check-area { width: 100%; }
+  .check-label { font-size: 10px; color: var(--text3); margin-bottom: 4px; }
+  .check-input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+  .check-input.correct { background: var(--green-light); border-color: var(--green); color: var(--green-dark); }
+  .check-input.wrong { background: var(--red-light); border-color: var(--red-mid); color: var(--red-dark); }
+  .check-btn {
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    background: var(--border2);
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+  .check-btn.active { background: var(--green); color: white; }
+
+  .result-block { border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+  .result-correct { background: var(--green-light); }
+  .result-wrong { background: var(--red-light); }
+  .result-title { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  .result-title-c { color: var(--green-dark); }
+  .result-title-w { color: var(--red-dark); }
+  .result-label { font-size: 10px; color: var(--text2); margin-bottom: 4px; }
+  .variants { display: flex; gap: 4px; flex-wrap: wrap; }
+  .variant { font-size: 10px; padding: 2px 8px; border-radius: 20px; }
+  .v-correct { background: white; color: var(--green-dark); border: 0.5px solid var(--green-mid); }
+  .v-match { background: var(--green); color: white; }
+  .v-wrong { background: white; color: var(--red-dark); border: 0.5px solid var(--red-mid); text-decoration: line-through; }
+
+  .skip-link { font-size: 10px; color: var(--text3); text-align: center; }
+
+  /* Forms */
+  .field { margin-bottom: 10px; }
+  .field-label { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .field-input {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .field-input.active { border-color: var(--green); background: white; }
+  .field-input.placeholder { color: var(--text3); font-style: italic; }
+  .field-textarea {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--text3);
+    font-style: italic;
+    height: 44px;
+  }
+
+  .lang-row { display: grid; grid-template-columns: 1fr 20px 1fr; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .lang-select { padding: 8px 10px; background: var(--bg); border: 0.5px solid var(--border); border-radius: 8px; font-size: 12px; }
+  .lang-arrow { text-align: center; font-size: 12px; color: var(--text3); }
+
+  .divider { height: 0.5px; background: var(--border2); margin: 8px 0; }
+
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; }
+  .toggle-label { font-size: 12px; }
+  .toggle-sub { font-size: 10px; color: var(--text3); }
+  .toggle { width: 28px; height: 16px; border-radius: 8px; position: relative; flex-shrink: 0; }
+  .toggle.on { background: var(--green); }
+  .toggle.off { background: var(--border); }
+  .toggle-dot { width: 12px; height: 12px; background: white; border-radius: 50%; position: absolute; top: 2px; }
+  .toggle.on .toggle-dot { right: 2px; }
+  .toggle.off .toggle-dot { left: 2px; }
+
+  .submit-btn { width: 100%; padding: 10px; background: var(--green); border-radius: 10px; font-size: 13px; font-weight: 600; color: white; text-align: center; margin-top: 10px; }
+
+  /* Card form */
+  .preview-card-wrap { background: var(--bg); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .preview-inner { background: white; border: 0.5px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+  .preview-word { font-size: 16px; font-weight: 600; }
+  .preview-pron { font-size: 10px; color: var(--text3); margin-top: 2px; }
+  .preview-div { width: 30px; height: 1px; background: var(--border2); margin: 6px auto; }
+  .preview-back { font-size: 13px; color: var(--text2); }
+
+  .api-hint { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--green-light); border-radius: 8px; margin-bottom: 10px; }
+  .api-dot { width: 16px; height: 16px; border-radius: 4px; background: var(--green); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .api-dot-inner { width: 6px; height: 6px; border-radius: 50%; background: white; }
+  .api-text { font-size: 10px; color: var(--green-dark); flex: 1; }
+  .api-badge { font-size: 10px; font-weight: 600; color: var(--green); }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .trans-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    min-height: 36px;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .pill { display: flex; align-items: center; gap: 4px; padding: 3px 8px 3px 10px; background: white; border: 0.5px solid var(--border); border-radius: 20px; font-size: 11px; }
+  .pill-x { font-size: 13px; color: var(--text3); }
+  .pill-add { padding: 3px 10px; background: transparent; border: 0.5px dashed var(--border); border-radius: 20px; font-size: 11px; color: var(--text3); }
+  .trans-hint { font-size: 10px; color: var(--text3); }
+
+  .diff-row { display: flex; gap: 4px; margin: 4px 0 10px; }
+  .diff-pill { font-size: 9px; padding: 2px 8px; border-radius: 20px; border: 0.5px solid var(--border); color: var(--text3); }
+  .diff-pill.active { background: var(--purple-light); color: var(--purple-dark); border-color: var(--purple-mid); }
+
+  /* Public decks */
+  .search-bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: var(--bg); border: 0.5px solid var(--border); border-radius: 8px; font-size: 11px; color: var(--text3); margin-bottom: 10px; }
+  .search-icon { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--text3); flex-shrink: 0; }
+
+  .pub-card { background: white; border: 0.5px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 6px; }
+  .pub-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3px; }
+  .pub-name { font-size: 12px; font-weight: 600; }
+  .pub-badge { font-size: 9px; padding: 2px 6px; border-radius: 20px; background: var(--green-light); color: var(--green-dark); }
+  .pub-meta { font-size: 10px; color: var(--text3); margin-bottom: 8px; }
+  .pub-footer { display: flex; justify-content: space-between; align-items: center; }
+  .pub-stars { font-size: 10px; color: var(--text3); }
+  .clone-btn { font-size: 10px; padding: 4px 10px; border-radius: 6px; background: var(--bg); border: 0.5px solid var(--border); color: var(--text2); }
+
+  /* Desktop */
+  .desktop-browser { border-radius: 12px; overflow: hidden; border: 0.5px solid var(--border); background: #e8e8e4; }
+  .browser-bar { padding: 8px 12px; background: #e0e0dc; display: flex; align-items: center; gap: 8px; border-bottom: 0.5px solid var(--border2); }
+  .bdots { display: flex; gap: 4px; }
+  .bdot { width: 8px; height: 8px; border-radius: 50%; }
+  .url-bar { flex: 1; background: white; border: 0.5px solid var(--border); border-radius: 6px; padding: 3px 10px; font-size: 10px; color: var(--text3); }
+
+  .desktop-app { display: flex; height: 420px; background: white; }
+
+  .sidebar { width: 170px; flex-shrink: 0; border-right: 0.5px solid var(--border2); display: flex; flex-direction: column; padding: 12px 0; }
+  .sidebar-logo { display: flex; align-items: center; gap: 7px; padding: 0 12px 12px; border-bottom: 0.5px solid var(--border2); margin-bottom: 10px; }
+  .sidebar-logo-text { font-size: 13px; font-weight: 600; }
+  .sidebar-nav-item { display: flex; align-items: center; gap: 7px; padding: 6px 12px; font-size: 11px; color: var(--text2); }
+  .sidebar-nav-item.active { background: var(--green-light); color: var(--green-dark); font-weight: 600; border-right: 2px solid var(--green); }
+  .sidebar-nav-icon { width: 12px; height: 12px; border-radius: 3px; background: var(--border2); flex-shrink: 0; }
+  .sidebar-nav-icon.a { background: var(--green-mid); }
+  .sidebar-bottom { margin-top: auto; padding: 10px 12px; border-top: 0.5px solid var(--border2); }
+  .sidebar-avatar-row { display: flex; align-items: center; gap: 6px; }
+  .sidebar-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; color: var(--green-dark); flex-shrink: 0; }
+  .sidebar-name { font-size: 11px; font-weight: 600; }
+  .sidebar-plan { font-size: 9px; color: var(--text3); }
+
+  .desktop-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .desktop-topbar { padding: 10px 14px; border-bottom: 0.5px solid var(--border2); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .desktop-title { font-size: 14px; font-weight: 600; flex-shrink: 0; }
+  .desktop-search { padding: 5px 10px; background: var(--bg); border: 0.5px solid var(--border); border-radius: 7px; font-size: 11px; color: var(--text3); width: 130px; }
+  .desktop-btn-new { padding: 5px 12px; background: var(--green); border-radius: 7px; font-size: 11px; font-weight: 600; color: white; white-space: nowrap; }
+
+  .desktop-body { flex: 1; padding: 12px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+
+  .desktop-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; }
+  .desktop-stat { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+  .desktop-stat-n { font-size: 18px; font-weight: 600; }
+  .desktop-stat-l { font-size: 10px; color: var(--text3); margin-top: 1px; }
+  .desktop-stat-d { font-size: 10px; color: var(--green); margin-top: 2px; }
+
+  .desktop-two-col { display: grid; grid-template-columns: 1fr 200px; gap: 10px; flex: 1; min-height: 0; }
+  .desktop-panel { background: white; border: 0.5px solid var(--border); border-radius: 10px; padding: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .desktop-panel-title { font-size: 11px; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+  .desktop-panel-link { font-size: 10px; color: var(--green); font-weight: 400; }
+
+  .desktop-deck-row { padding: 7px 0; border-bottom: 0.5px solid var(--border2); }
+  .desktop-deck-row:last-child { border-bottom: none; }
+  .desktop-deck-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .desktop-deck-emoji { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .desktop-deck-name { font-size: 11px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .desktop-deck-meta { font-size: 10px; color: var(--text3); margin-top: 1px; }
+  .desktop-deck-bottom { display: flex; align-items: center; gap: 8px; }
+  .desktop-bar-wrap { flex: 1; }
+  .desktop-bar { width: 100%; height: 3px; background: var(--border2); border-radius: 2px; }
+  .desktop-bar-fill { height: 100%; border-radius: 2px; }
+  .desktop-bar-pct { font-size: 9px; color: var(--text3); margin-top: 2px; }
+  .desktop-study-btn { padding: 3px 8px; border-radius: 5px; background: var(--bg); border: 0.5px solid var(--border); font-size: 10px; color: var(--text2); white-space: nowrap; flex-shrink: 0; }
+
+  .today-item { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 0.5px solid var(--border2); flex-shrink: 0; }
+  .today-item:last-child { border-bottom: none; }
+  .today-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .today-word { font-size: 11px; font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .today-badge { font-size: 9px; padding: 1px 5px; border-radius: 20px; flex-shrink: 0; }
+  .badge-new { background: var(--blue-light); color: var(--blue-dark); }
+  .badge-review { background: var(--amber-light); color: var(--amber-dark); }
+  .today-list { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  .desktop-start-btn { width: 100%; padding: 7px; background: var(--green); border-radius: 8px; font-size: 11px; font-weight: 600; color: white; text-align: center; margin-top: 8px; flex-shrink: 0; }
+
+  .note {
+    font-size: 11px;
+    color: var(--text3);
+    background: var(--amber-light);
+    color: var(--amber-dark);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Vocaflip — UI Sketches</h1>
+<p class="subtitle">Референс дизайну для розробки · Tailwind + shadcn/ui · Акцент: #1D9E75</p>
+
+<!-- MOBILE SCREENS -->
+<div class="section">
+  <div class="section-title">Мобільні екрани</div>
+  <div class="screens-grid screens-grid-3">
+
+    <!-- Screen 1: Decks -->
+    <div class="screen-wrap">
+      <div class="screen-label">1 — Мої деки</div>
+      <div class="phone">
+        <div class="app">
+          <div class="nav">
+            <div class="nav-logo"><div class="logo-dot"></div>Vocaflip</div>
+            <div style="width:24px;height:24px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:var(--green-dark);">FZ</div>
+          </div>
+          <div class="content">
+            <div class="page-title">Мої деки</div>
+            <div class="page-sub">4 деки · 312 карток</div>
+            <div class="stats-row">
+              <div class="stat"><div class="stat-n">47</div><div class="stat-l">сьогодні</div></div>
+              <div class="stat"><div class="stat-n">12</div><div class="stat-l">вивчено</div></div>
+              <div class="stat"><div class="stat-n" style="color:var(--amber-mid);">7🔥</div><div class="stat-l">серія</div></div>
+            </div>
+            <div class="sec-title">Активні</div>
+            <div class="deck-card">
+              <div class="deck-top">
+                <div class="deck-emoji" style="background:var(--green-light);">🇬🇧</div>
+                <div><div class="deck-name">Business English B2</div><div class="deck-meta">124 картки · EN→UK</div></div>
+              </div>
+              <div class="deck-bottom">
+                <div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:68%;background:var(--green);"></div></div><div class="bar-pct">68% вивчено</div></div>
+                <div class="study-btn">Вчити →</div>
+              </div>
+            </div>
+            <div class="deck-card">
+              <div class="deck-top">
+                <div class="deck-emoji" style="background:var(--purple-light);">🇩🇪</div>
+                <div><div class="deck-name">Deutsch A2</div><div class="deck-meta">88 картки · DE→UK</div></div>
+              </div>
+              <div class="deck-bottom">
+                <div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:32%;background:var(--purple-mid);"></div></div><div class="bar-pct">32% вивчено</div></div>
+                <div class="study-btn">Вчити →</div>
+              </div>
+            </div>
+            <div class="deck-card">
+              <div class="deck-top">
+                <div class="deck-emoji" style="background:var(--amber-light);">🇫🇷</div>
+                <div><div class="deck-name">French basics</div><div class="deck-meta">56 картки · FR→UK</div></div>
+              </div>
+              <div class="deck-bottom">
+                <div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:15%;background:var(--amber-mid);"></div></div><div class="bar-pct">15% вивчено</div></div>
+                <div class="study-btn">Вчити →</div>
+              </div>
+            </div>
+            <div class="add-btn">+ Новий дек</div>
+          </div>
+          <div class="bottom-nav">
+            <div class="bnav-item active"><div class="bnav-dot"></div>Деки</div>
+            <div class="bnav-item"><div class="bnav-icon"></div>Вивчення</div>
+            <div class="bnav-item"><div class="bnav-icon"></div>Пошук</div>
+            <div class="bnav-item"><div class="bnav-icon"></div>Профіль</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2: Flashcard -->
+    <div class="screen-wrap">
+      <div class="screen-label">2 — Фліп-картка</div>
+      <div class="phone">
+        <div class="app">
+          <div class="nav">
+            <div class="nav-back">‹ Business English</div>
+            <div class="nav-count">12 / 34</div>
+          </div>
+          <div class="flip-area">
+            <div style="width:100%;"><div class="progress-bar"><div class="progress-fill" style="width:35%;"></div></div></div>
+            <div class="tag-row">
+              <div class="tag active">business</div>
+              <div class="tag">verbs</div>
+              <div class="tag">B2</div>
+            </div>
+            <div class="flashcard">
+              <div class="card-word">negotiate</div>
+              <div class="card-pron">/nɪˈɡoʊʃieɪt/</div>
+              <div class="card-divider"></div>
+              <div class="card-example">We need to negotiate the terms.</div>
+              <div class="card-hint">Торкнись щоб побачити переклад</div>
+            </div>
+            <div class="sm2-row">
+              <div class="sm2-btn btn-hard">Важко<br><span class="sm2-sub">1 день</span></div>
+              <div class="sm2-btn btn-ok">Ок<br><span class="sm2-sub">4 дні</span></div>
+              <div class="sm2-btn btn-easy">Легко<br><span class="sm2-sub">7 днів</span></div>
+            </div>
+          </div>
+          <div class="bottom-nav">
+            <div class="bnav-item"><div class="bnav-icon"></div>Деки</div>
+            <div class="bnav-item active"><div class="bnav-dot"></div>Вивчення</div>
+            <div class="bnav-item"><div class="bnav-icon"></div>Пошук</div>
+            <div class="bnav-item"><div class="bnav-icon"></div>Профіль</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3: Public decks -->
+    <div class="screen-wrap">
+      <div class="screen-label">3 — Публічні деки</div>
+      <div class="phone">
+        <div class="app">
+          <div class="nav">
+            <div class="nav-logo"><div class="logo-dot"></div>Пошук деків</div>
+          </div>
+          <div class="content">
+            <div class="search-bar"><div class="search-icon"></div>Пошук деків...</div>
+            <div class="tag-row" style="margin-bottom:10px;">
+              <div class="tag active">Всі</div>
+              <div class="tag">EN</div>
+              <div class="tag">DE</div>
+              <div class="tag">FR</div>
+              <div class="tag">B1-B2</div>
+            </div>
+            <div class="sec-title">Популярні</div>
+            <div class="pub-card">
+              <div class="pub-header"><div class="pub-name">IELTS Vocabulary</div><div class="pub-badge">EN→UK</div></div>
+              <div class="pub-meta">500 карток · від @sarah_learns</div>
+              <div class="pub-footer"><div class="pub-stars">★ 4.8 · 234 клони</div><div class="clone-btn">Клонувати</div></div>
+            </div>
+            <div class="pub-card">
+              <div class="pub-header"><div class="pub-name">German B1 Verbs</div><div class="pub-badge">DE→UK</div></div>
+              <div class="pub-meta">180 карток · від @deutschler</div>
+              <div class="pub-footer"><div class="pub-stars">★ 4.6 · 89 клони</div><div class="clone-btn">Клонувати</div></div>
+            </div>
+            <div class="pub-card">
+              <div class="pub-header"><div class="pub-name">French Travel Phrases</div><div class="pub-badge">FR→EN</div></div>
+              <div class="pub-meta">95 карток · від @paris_fan</div>
+              <div class="pub-footer"><div class="pub-stars">★ 4.5 · 67 клони</div><div class="clone-btn">Клонувати</div></div>
+            </div>
+          </div>
+          <div class="bottom-nav">
+            <div class="bnav-item"><div class="bnav-icon"></div>Деки</div>
+            <div class="bnav-item"><div class="bnav-icon"></div>Вивчення</div>
+            <div class="bnav-item active"><div class="bnav-dot"></div>Пошук</div>
+            <div class="bnav-item"><div class="bnav-icon"></div>Профіль</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CHECK FLOW -->
+<div class="section">
+  <div class="section-title">Перевірка перекладу вручну — 3 стани</div>
+  <div class="screens-grid screens-grid-3">
+
+    <div class="screen-wrap">
+      <div class="screen-label">До відповіді</div>
+      <div class="phone">
+        <div class="app">
+          <div class="nav"><div class="nav-back">‹ Business English</div><div class="nav-count">8 / 24</div></div>
+          <div class="flip-area">
+            <div style="width:100%;"><div class="progress-bar"><div class="progress-fill" style="width:33%;"></div></div></div>
+            <div class="flashcard" style="min-height:90px;">
+              <div class="card-word">look</div>
+              <div class="card-pron">/lʊk/</div>
+              <div class="card-example" style="margin-top:6px;">Look at the board carefully.</div>
+            </div>
+            <div class="check-area">
+              <div class="check-label">Введи переклад українською</div>
+              <div class="check-input" style="color:var(--text3);">|</div>
+            </div>
+            <div class="check-btn">Перевірити</div>
+            <div class="skip-link">Пропустити →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-wrap">
+      <div class="screen-label">Вірна відповідь</div>
+      <div class="phone">
+        <div class="app">
+          <div class="nav"><div class="nav-back">‹ Business English</div><div class="nav-count">8 / 24</div></div>
+          <div class="flip-area">
+            <div style="width:100%;"><div class="progress-bar"><div class="progress-fill" style="width:33%;"></div></div></div>
+            <div class="flashcard" style="min-height:90px;">
+              <div class="card-word">look</div>
+              <div class="card-pron">/lʊk/</div>
+              <div class="card-example" style="margin-top:6px;">Look at the board carefully.</div>
+            </div>
+            <div class="check-area">
+              <div class="check-label">Твоя відповідь</div>
+              <div class="check-input correct">виглядати</div>
+            </div>
+            <div class="result-block result-correct">
+              <div class="result-title result-title-c">Правильно!</div>
+              <div class="result-label">Також вірно:</div>
+              <div class="variants">
+                <div class="variant v-match">виглядати ✓</div>
+                <div class="variant v-correct">дивитися</div>
+                <div class="variant v-correct">погляд</div>
+              </div>
+            </div>
+            <div class="sm2-row">
+              <div class="sm2-btn btn-hard">Важко<br><span class="sm2-sub">1 день</span></div>
+              <div class="sm2-btn btn-ok">Ок<br><span class="sm2-sub">4 дні</span></div>
+              <div class="sm2-btn btn-easy">Легко<br><span class="sm2-sub">7 днів</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-wrap">
+      <div class="screen-label">Невірна відповідь</div>
+      <div class="phone">
+        <div class="app">
+          <div class="nav"><div class="nav-back">‹ Business English</div><div class="nav-count">8 / 24</div></div>
+          <div class="flip-area">
+            <div style="width:100%;"><div class="progress-bar"><div class="progress-fill" style="width:33%;"></div></div></div>
+            <div class="flashcard" style="min-height:90px;">
+              <div class="card-word">look</div>
+              <div class="card-pron">/lʊk/</div>
+              <div class="card-example" style="margin-top:6px;">Look at the board carefully.</div>
+            </div>
+            <div class="check-area">
+              <div class="check-label">Твоя відповідь</div>
+              <div class="check-input wrong">дивлення</div>
+            </div>
+            <div class="result-block result-wrong">
+              <div class="result-title result-title-w">Не зовсім...</div>
+              <div class="result-label">Правильні варіанти:</div>
+              <div class="variants">
+                <div class="variant v-wrong">дивлення</div>
+                <div class="variant v-correct">дивитися</div>
+                <div class="variant v-correct">виглядати</div>
+                <div class="variant v-correct">погляд</div>
+              </div>
+            </div>
+            <div class="sm2-row">
+              <div class="sm2-btn btn-hard">Важко<br><span class="sm2-sub">1 день</span></div>
+              <div class="sm2-btn btn-ok">Ок<br><span class="sm2-sub">4 дні</span></div>
+              <div class="sm2-btn btn-easy">Легко<br><span class="sm2-sub">7 днів</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CREATE FORMS -->
+<div class="section">
+  <div class="section-title">Форми створення</div>
+  <div class="screens-grid screens-grid-2">
+
+    <div class="screen-wrap">
+      <div class="screen-label">Створення деку</div>
+      <div class="phone">
+        <div class="app">
+          <div class="nav">
+            <div class="nav-back">‹ Скасувати</div>
+            <div style="font-size:13px;font-weight:600;">Новий дек</div>
+            <div class="nav-action">Створити</div>
+          </div>
+          <div class="content">
+            <div class="field">
+              <div class="field-label">Назва деку</div>
+              <div class="field-input active">Business English B2</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Опис (необов'язково)</div>
+              <div class="field-textarea">Слова для ділового спілкування...</div>
+            </div>
+            <div class="field-label" style="margin-bottom:4px;">Мови</div>
+            <div class="lang-row">
+              <div class="lang-select">🇬🇧 English</div>
+              <div class="lang-arrow">→</div>
+              <div class="lang-select">🇺🇦 Ukrainian</div>
+            </div>
+            <div class="divider"></div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Публічний дек</div><div class="toggle-sub">Інші зможуть клонувати</div></div>
+              <div class="toggle on"><div class="toggle-dot"></div></div>
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Spaced repetition</div><div class="toggle-sub">SM-2 алгоритм · Pro</div></div>
+              <div class="toggle off"><div class="toggle-dot"></div></div>
+            </div>
+            <div class="submit-btn">Створити дек</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-wrap">
+      <div class="screen-label">Додавання картки</div>
+      <div class="phone">
+        <div class="app">
+          <div class="nav">
+            <div class="nav-back">‹ Business English</div>
+            <div class="nav-action">Зберегти</div>
+          </div>
+          <div class="content">
+            <div class="preview-card-wrap">
+              <div class="preview-inner">
+                <div class="preview-word">negotiate</div>
+                <div class="preview-pron">/nɪˈɡoʊʃieɪt/</div>
+                <div class="preview-div"></div>
+                <div class="preview-back">переговорювати · домовлятися</div>
+              </div>
+            </div>
+            <div class="api-hint">
+              <div class="api-dot"><div class="api-dot-inner"></div></div>
+              <div class="api-text">Dictionary API знайшов переклад</div>
+              <div class="api-badge">Pro ✓</div>
+            </div>
+            <div class="field-row">
+              <div class="field"><div class="field-label">Слово</div><div class="field-input active">negotiate</div></div>
+              <div class="field"><div class="field-label">Транскрипція</div><div class="field-input">/nɪˈɡoʊʃieɪt/</div></div>
+            </div>
+            <div class="field">
+              <div class="field-label">Переклади</div>
+              <div class="trans-pills">
+                <div class="pill">переговорювати <span class="pill-x">×</span></div>
+                <div class="pill">домовлятися <span class="pill-x">×</span></div>
+                <div class="pill-add">+ додати</div>
+              </div>
+              <div class="trans-hint">Будь-який варіант вважається правильним</div>
+            </div>
+            <div class="field"><div class="field-label">Приклад речення</div><div class="field-input placeholder">We need to negotiate the terms...</div></div>
+            <div class="field-label" style="margin-bottom:4px;">Рівень</div>
+            <div class="diff-row">
+              <div class="diff-pill">A1</div><div class="diff-pill">A2</div><div class="diff-pill">B1</div>
+              <div class="diff-pill active">B2</div><div class="diff-pill">C1</div><div class="diff-pill">C2</div>
+            </div>
+            <div class="field-label" style="margin:8px 0 4px;">Теги</div>
+            <div class="tag-row">
+              <div class="tag active">business</div>
+              <div class="tag active">verbs</div>
+              <div class="tag" style="border-style:dashed;">+ тег</div>
+            </div>
+            <div class="submit-btn">Зберегти і додати ще</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DESKTOP -->
+<div class="section">
+  <div class="section-title">Десктоп — Dashboard</div>
+  <div class="desktop-browser">
+    <div class="browser-bar">
+      <div class="bdots">
+        <div class="bdot" style="background:#E24B4A;"></div>
+        <div class="bdot" style="background:#EF9F27;"></div>
+        <div class="bdot" style="background:#1D9E75;"></div>
+      </div>
+      <div class="url-bar">app.vocaflip.com/decks</div>
+    </div>
+    <div class="desktop-app">
+      <div class="sidebar">
+        <div class="sidebar-logo">
+          <div class="logo-dot"></div>
+          <div class="sidebar-logo-text">Vocaflip</div>
+        </div>
+        <div class="sidebar-nav-item active"><div class="sidebar-nav-icon a"></div>Мої деки</div>
+        <div class="sidebar-nav-item"><div class="sidebar-nav-icon"></div>Вивчення</div>
+        <div class="sidebar-nav-item"><div class="sidebar-nav-icon"></div>Публічні деки</div>
+        <div class="sidebar-nav-item"><div class="sidebar-nav-icon"></div>Статистика</div>
+        <div class="sidebar-nav-item"><div class="sidebar-nav-icon"></div>Налаштування</div>
+        <div class="sidebar-bottom">
+          <div class="sidebar-avatar-row">
+            <div class="sidebar-avatar">FZ</div>
+            <div><div class="sidebar-name">Fritz</div><div class="sidebar-plan">Free plan</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="desktop-main">
+        <div class="desktop-topbar">
+          <div class="desktop-title">Мої деки</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="desktop-search">Пошук деків...</div>
+            <div class="desktop-btn-new">+ Новий дек</div>
+          </div>
+        </div>
+        <div class="desktop-body">
+          <div class="desktop-stats">
+            <div class="desktop-stat"><div class="desktop-stat-n">312</div><div class="desktop-stat-l">Всього карток</div><div class="desktop-stat-d">↑ +12 сьогодні</div></div>
+            <div class="desktop-stat"><div class="desktop-stat-n">47</div><div class="desktop-stat-l">До повторення</div><div class="desktop-stat-d" style="color:var(--amber-mid);">⚡ зараз</div></div>
+            <div class="desktop-stat"><div class="desktop-stat-n">68%</div><div class="desktop-stat-l">Середній прогрес</div><div class="desktop-stat-d">↑ +3% цього тижня</div></div>
+            <div class="desktop-stat"><div class="desktop-stat-n">7</div><div class="desktop-stat-l">Днів поспіль</div><div class="desktop-stat-d" style="color:var(--amber-mid);">🔥 серія</div></div>
+          </div>
+          <div class="desktop-two-col">
+            <div class="desktop-panel">
+              <div class="desktop-panel-title">Деки <span class="desktop-panel-link">Всі →</span></div>
+              <div class="desktop-deck-row">
+                <div class="desktop-deck-top">
+                  <div class="desktop-deck-emoji" style="background:var(--green-light);">🇬🇧</div>
+                  <div><div class="desktop-deck-name">Business English B2</div><div class="desktop-deck-meta">124 картки · EN→UK</div></div>
+                </div>
+                <div class="desktop-deck-bottom">
+                  <div class="desktop-bar-wrap"><div class="desktop-bar"><div class="desktop-bar-fill" style="width:68%;background:var(--green);"></div></div><div class="desktop-bar-pct">68% вивчено</div></div>
+                  <div class="desktop-study-btn">Вчити →</div>
+                </div>
+              </div>
+              <div class="desktop-deck-row">
+                <div class="desktop-deck-top">
+                  <div class="desktop-deck-emoji" style="background:var(--purple-light);">🇩🇪</div>
+                  <div><div class="desktop-deck-name">Deutsch A2</div><div class="desktop-deck-meta">88 картки · DE→UK</div></div>
+                </div>
+                <div class="desktop-deck-bottom">
+                  <div class="desktop-bar-wrap"><div class="desktop-bar"><div class="desktop-bar-fill" style="width:32%;background:var(--purple-mid);"></div></div><div class="desktop-bar-pct">32% вивчено</div></div>
+                  <div class="desktop-study-btn">Вчити →</div>
+                </div>
+              </div>
+              <div class="desktop-deck-row">
+                <div class="desktop-deck-top">
+                  <div class="desktop-deck-emoji" style="background:var(--amber-light);">🇫🇷</div>
+                  <div><div class="desktop-deck-name">French basics</div><div class="desktop-deck-meta">56 картки · FR→UK</div></div>
+                </div>
+                <div class="desktop-deck-bottom">
+                  <div class="desktop-bar-wrap"><div class="desktop-bar"><div class="desktop-bar-fill" style="width:15%;background:var(--amber-mid);"></div></div><div class="desktop-bar-pct">15% вивчено</div></div>
+                  <div class="desktop-study-btn">Вчити →</div>
+                </div>
+              </div>
+              <div class="desktop-deck-row">
+                <div class="desktop-deck-top">
+                  <div class="desktop-deck-emoji" style="background:var(--coral-light);">🇯🇵</div>
+                  <div><div class="desktop-deck-name">Japanese N5</div><div class="desktop-deck-meta">44 картки · JA→UK</div></div>
+                </div>
+                <div class="desktop-deck-bottom">
+                  <div class="desktop-bar-wrap"><div class="desktop-bar"><div class="desktop-bar-fill" style="width:5%;background:var(--coral-mid);"></div></div><div class="desktop-bar-pct">5% вивчено</div></div>
+                  <div class="desktop-study-btn">Вчити →</div>
+                </div>
+              </div>
+            </div>
+            <div class="desktop-panel">
+              <div class="desktop-panel-title">Сьогодні <span class="desktop-panel-link">47 карток</span></div>
+              <div class="today-list">
+                <div class="today-item"><div class="today-dot" style="background:var(--green);"></div><div class="today-word">negotiate</div><div class="today-badge badge-review">повтор</div></div>
+                <div class="today-item"><div class="today-dot" style="background:var(--blue-mid);"></div><div class="today-word">accomplish</div><div class="today-badge badge-new">нове</div></div>
+                <div class="today-item"><div class="today-dot" style="background:var(--green);"></div><div class="today-word">Vertrag</div><div class="today-badge badge-review">повтор</div></div>
+                <div class="today-item"><div class="today-dot" style="background:var(--blue-mid);"></div><div class="today-word">bonjour</div><div class="today-badge badge-new">нове</div></div>
+                <div class="today-item"><div class="today-dot" style="background:var(--green);"></div><div class="today-word">deadline</div><div class="today-badge badge-review">повтор</div></div>
+              </div>
+              <div class="desktop-start-btn">Почати сесію →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">Адаптивність: sidebar прихований на мобілці (hidden md:flex), bottom nav прихований на десктопі (flex md:hidden). Tailwind breakpoint: md: = 768px+</div>
+</div>
+
+</body>
+</html>

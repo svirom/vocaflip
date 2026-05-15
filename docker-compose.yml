@@ -1,0 +1,71 @@
+services:
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vocaflip_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./backend:/var/www
+    depends_on:
+      - postgres
+    networks:
+      - vocaflip
+
+  nginx:
+    image: nginx:alpine
+    container_name: vocaflip_nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./backend:/var/www
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - vocaflip
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: vocaflip_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vocaflip
+      POSTGRES_USER: vocaflip
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - vocaflip
+
+  redis:
+    image: redis:alpine
+    container_name: vocaflip_redis
+    restart: unless-stopped
+    networks:
+      - vocaflip
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: vocaflip_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - vocaflip
+
+networks:
+  vocaflip:
+    driver: bridge
+
+volumes:
+  postgres_data:
