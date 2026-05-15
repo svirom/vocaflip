@@ -110,13 +110,32 @@ docker compose down
 - [x] Laravel підключено до PostgreSQL, базові міграції застосовані
 - [x] Дизайн і UI концепцію узгоджено
 - [x] Структуру навігації і компонентів узгоджено
+- [x] Встановлено shadcn/ui (Nova preset, Radix)
+- [x] Підключено Plus Jakarta Sans через next/font/google
+- [x] globals.css — палітра Vocaflip в @theme, shadcn змінні в :root
+- [x] Структура папок frontend: components/layout/, components/ui/
+- [x] app/layout.tsx — кореневий layout з html, body, шрифтом
+- [x] app/(dashboard)/layout.tsx — DashboardLayout із Sidebar і BottomNav
+- [x] app/(auth)/ — Route Group для сторінок авторизації (без sidebar)
+- [x] Sidebar.tsx — навігація з usePathname, активний стан
+- [x] BottomNav.tsx — мобільна навігація з safe-area-inset-bottom
+- [x] app/(dashboard)/decks/page.tsx — заглушка сторінки деків
 
 ### Що далі
-- [ ] Встановити shadcn/ui в Next.js
-- [ ] AppShell — sidebar + bottom nav
+- [ ] StatCard, ProgressBar, TagPill — мікрокомпоненти
+- [ ] DeckCard компонент
+- [ ] Page `/decks` — повна верстка
+- [ ] DeckForm + Page `/decks/new`
+- [ ] CardListItem + CardForm
+- [ ] Page `/decks/[id]`
+- [ ] FlipCard + SM2Buttons + StudyInput
+- [ ] Page `/study/[deckId]`
+- [ ] TodayPanel (desktop)
+- [ ] PublicDeckCard + Page `/public`
+- [ ] Dark mode setup
 - [ ] Laravel Breeze для авторизації
+- [ ] Auth pages (login/register)
 - [ ] Міграції для кастомних таблиць
 - [ ] API endpoints (decks, cards)
-- [ ] Компоненти і сторінки фронтенду (див. frontend/CLAUDE.md)
 - [ ] SM-2 алгоритм
 - [ ] Stripe підписки

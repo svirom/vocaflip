@@ -386,16 +386,23 @@ Tailwind breakpoint: `md:` (768px+) — основний переломний м
 - [x] Базові міграції Laravel застосовані
 - [x] Узгоджено дизайн і UI концепцію
 - [x] Узгоджено структуру навігації і компонентів
+- [x] Встановлено shadcn/ui (Nova preset, Radix)
+- [x] Підключено Plus Jakarta Sans через next/font/google
+- [x] Налаштовано globals.css — палітра Vocaflip в @theme, shadcn змінні в :root
+- [x] Структура папок frontend: components/layout/, components/ui/
+- [x] app/layout.tsx — кореневий layout з html, body, шрифтом
+- [x] app/(dashboard)/layout.tsx — DashboardLayout із Sidebar і BottomNav
+- [x] app/(auth)/ — Route Group для сторінок авторизації (без sidebar)
+- [x] components/layout/Sidebar.tsx — навігація з usePathname, активний стан
+- [x] components/layout/BottomNav.tsx — мобільна навігація з safe-area-inset-bottom
+- [x] app/(dashboard)/decks/page.tsx — заглушка сторінки деків
 
 ## Що далі
-- [ ] Встановити shadcn/ui в Next.js
-- [ ] AppShell — sidebar + bottom nav
-- [ ] Встановити Laravel Breeze для авторизації
-- [ ] Написати міграції для наших таблиць
-- [ ] Перші API endpoints (decks, cards)
-- [ ] StatCard, ProgressBar, TagPill — мікрокомпоненти
+- [ ] StatCard — картка статистики (всього / сьогодні / прогрес / серія)
+- [ ] ProgressBar — прогрес-бар деку
+- [ ] TagPill — тег як пілюля
 - [ ] DeckCard компонент
-- [ ] Page `/decks`
+- [ ] Page `/decks` — повна верстка
 - [ ] DeckForm + Page `/decks/new`
 - [ ] CardListItem + CardForm
 - [ ] Page `/decks/[id]`
@@ -404,7 +411,10 @@ Tailwind breakpoint: `md:` (768px+) — основний переломний м
 - [ ] TodayPanel (desktop)
 - [ ] PublicDeckCard + Page `/public`
 - [ ] Dark mode setup
+- [ ] Встановити Laravel Breeze для авторизації
 - [ ] Auth pages (login/register)
+- [ ] Написати міграції для наших таблиць
+- [ ] Перші API endpoints (decks, cards)
 - [ ] SM-2 алгоритм
 - [ ] Stripe підписки
 
